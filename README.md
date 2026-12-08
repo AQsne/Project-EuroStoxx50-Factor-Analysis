@@ -68,6 +68,18 @@ Les erreurs-types sont corrigées avec Newey–West (HAC, trois retards). Les co
 
 Le marché est le facteur dominant : +1 écart-type est associé à **+5,94 points** de rendement estimé. Pour l’EUR/USD, l’association est de **−2,37 points**. Le momentum est le facteur le plus proche du seuil de 5 % parmi les coefficients significatifs (`p = 0,0324`).
 
+## Test de Wald conjoint
+
+Le test de Wald, avec correction HAC, évalue :
+
+`H0 : les neuf coefficients factoriels sont simultanément nuls`.
+
+- Statistique F : **367,7437** ;
+- p-value : **5,222 × 10⁻¹¹⁰** ;
+- conclusion : rejet de H0 au seuil de 5 %.
+
+Les neuf facteurs sont donc significatifs collectivement, même si certains ne le sont pas individuellement.
+
 ## Diagnostics des résidus
 
 Les tests sont appliqués aux **résidus de l’échantillon d’entraînement**. Ils répondent à deux questions distinctes :
@@ -104,18 +116,6 @@ Les deux versions du test aboutissent à la même conclusion : **aucune hétéro
 Les tests retenus ne mettent donc en évidence **ni autocorrélation des résidus ni hétéroscédasticité**. Cela renforce la lecture des résultats OLS, mais ne garantit pas que les erreurs soient parfaitement indépendantes et homoscédastiques : l’absence de rejet peut aussi venir d’une puissance statistique limitée avec 188 mois d’entraînement.
 
 Par prudence, les coefficients et le test de Wald sont présentés avec des erreurs-types **Newey–West (HAC, trois retards)**. Cette correction protège l’inférence contre une dépendance temporelle ou une variance non constante de faible ampleur, sans remplacer l’analyse économique des résidus.
-
-## Test de Wald conjoint
-
-Le test de Wald, avec correction HAC, évalue :
-
-`H0 : les neuf coefficients factoriels sont simultanément nuls`.
-
-- Statistique F : **367,7437** ;
-- p-value : **5,222 × 10⁻¹¹⁰** ;
-- conclusion : rejet de H0 au seuil de 5 %.
-
-Les neuf facteurs sont donc significatifs collectivement, même si certains ne le sont pas individuellement.
 
 ## Comparaison avec Ridge
 
