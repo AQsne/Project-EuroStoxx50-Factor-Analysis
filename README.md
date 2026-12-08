@@ -16,8 +16,6 @@ Les neuf variables explicatives sont les cinq facteurs européens de Fama–Fren
 
 Les observations quotidiennes sont ramenées à la dernière observation disponible de chaque mois. La jointure interne des séries conserve **235 mois communs**, d’avril 2007 à octobre 2026. Le découpage temporel utilise **188 mois d’entraînement** et **47 mois de validation finale**.
 
-Le rendement excédentaire mensuel présente :
-
 | Série | Moyenne | Écart-type | Volatilité annualisée |
 | --- | ---: | ---: | ---: |
 | EURO STOXX 50 excédentaire | 0,17 % | 5,02 % | 17,40 % |
