@@ -45,7 +45,7 @@ Sur la validation finale :
 
 | Modèle | R² entraînement | R² validation | RMSE validation | MAE validation |
 | --- | ---: | ---: | ---: | ---: |
-| OLS | 93,84 % | Calculé dans le notebook | 1,38 point | 1,10 point |
+| OLS | 93,84 % | 85,38 % | 1,38 point | 1,10 point |
 | Modèle naïf | — | — | 3,65 points | 2,88 points |
 
 Les deux erreurs de l’OLS diminuent d’environ 62 % par rapport au modèle naïf.
@@ -110,8 +110,8 @@ La RMSE moyenne de validation est minimale pour **`alpha = 0,0001`**, la plus pe
 
 | Modèle | R² entraînement | R² validation | R² ajusté entraînement | RMSE validation | MAE validation |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Ridge | 93,55 % | Calculé dans le notebook | 93,22 % | 1,39 point | 1,14 point |
-| OLS | 93,84 % | Calculé dans le notebook | 93,52 % | 1,38 point | 1,10 point |
+| Ridge | 93,55 % | 85,07 % | 93,22 % | 1,39 point | 1,14 point |
+| OLS | 93,84 % | 85,38 % | 93,52 % | 1,38 point | 1,10 point |
 | Modèle naïf | — | — | — | 3,65 points | 2,88 points |
 
 Ridge reste nettement meilleur que le modèle naïf, mais l’OLS conserve un léger avantage sur cette validation.
