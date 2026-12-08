@@ -39,7 +39,7 @@ Sur les fenêtres glissantes, la corrélation avec le facteur de marché reste �
 
 ## Régression OLS
 
-Les facteurs sont standardisés avec les moyennes et écarts-types de l’entraînement. L’OLS atteint un **R² de 94 %** et un **R² ajusté de 93,5 %** sur l’entraînement. Sur les données de validation on obtient un R² d'environ **85%**. Cela reste très élevé, les neuf facteurs rendant donc compte de **85%** de la variabilité du rendement étudié.
+Les facteurs sont standardisés avec les moyennes et écarts-types de l’entraînement. L’OLS atteint un **R² de 94 %** et un **R² ajusté de 93,5 %** sur l’entraînement. Sur les données de validation on obtient un R² d'environ **85%**. Cela reste très élevé, les neuf facteurs expliquant une grande partie de la dispersion mensuelle de l’EURO STOXX 50 dans cette période.
 
 Sur la validation finale :
 
@@ -121,7 +121,7 @@ Les neuf facteurs sont donc significatifs collectivement, même si certains ne l
 
 Ridge pénalise l’amplitude des neuf coefficients standardisés. La validation temporelle teste **50 valeurs de `alpha`**, sur **cinq périodes**, avec des fenêtres de validation de **24 mois**. Les 20 % de mois les plus récents restent réservés à la comparaison finale.
 
-La RMSE moyenne de validation est minimale pour **`alpha = 0,0001`**, la plus petite valeur testée. Cette valeur donne un modèle presque équivalent à l’OLS. Pour étudier l’effet d’une pénalisation plus marquée, le notebook retient ensuite manuellement **`alpha = 5`**.
+La RMSE moyenne de validation est minimale pour **`alpha = 0,0001`**, la plus petite valeur testée. Cette valeur donne un modèle presque équivalent à l’OLS. Pour étudier l’effet d’une pénalisation plus marquée, sans pour autant avoir une RMSE de sélection trop élevée, on retient ensuite manuellement **`alpha = 5`**.
 
 ### Résultats Ridge avec `alpha = 5`
 
@@ -155,27 +155,11 @@ Les coefficients OLS sont réestimés sur des fenêtres glissantes de **60 mois*
 - L’exposition à l’EUR/USD reste négative : elle passe approximativement de **−0,019** au début à **−0,033 vers 2018–2019**, puis remonte vers **−0,025**.
 - Les autres expositions sont plus faibles et plus volatiles, avec des changements de signe.
 
-## Sources et limites
+## Sources
 
 - Prix de clôture de `^STOXX50E` : [Yahoo Finance](https://finance.yahoo.com/quote/%5ESTOXX50E/) et [STOXX](https://stoxx.com/index/sx5e/) ;
 - Facteurs européens de Fama–French et Momentum : [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library.html) ;
 - EUR/USD et courbes souveraines AAA : [ECB Data Portal](https://data.ecb.europa.eu/).
-
-
-
-## Interprétation des résultats
-
-Le **R² OLS de 93,84 %** est très élevé sur l’échantillon d’entraînement : les neuf facteurs expliquent une grande partie de la dispersion mensuelle de l’EURO STOXX 50 dans cette période. Il ne faut toutefois pas le lire comme une preuve de qualité prédictive. Les facteurs sont observés sur les mêmes mois que la cible et le R² est calculé sur les 188 mois utilisés pour estimer le modèle.
-
-La validation finale est donc plus informative : l’OLS obtient une RMSE de **1,38 point** et une MAE de **1,10 point**, contre 3,65 et 2,88 points pour le modèle naïf. Le modèle apporte ainsi un gain important sur cette période de validation, mais il ne s’agit pas d’un backtest de trading strictement hors échantillon.
-
-
-
-## Pourquoi choisir `alpha = 5` ?
-
-La validation temporelle teste 50 valeurs logarithmiques entre **0,0001 et 1 000**, sur cinq plis chronologiques de 24 mois. La RMSE moyenne est minimale pour **`alpha = 0,0001`**, la plus petite valeur testée : le réglage statistiquement préféré est donc presque équivalent à l’OLS.
-
-Le notebook retient ensuite manuellement **`alpha = 5`** comme expérience de régularisation visible, et non comme optimum automatique. Ce choix permet de mesurer l’effet d’une pénalisation plus forte sur les coefficients corrélés, tout en conservant une performance proche de l’OLS sur la validation : RMSE de 1,39 contre 1,38 point.
 
 ## Limite principale
 
