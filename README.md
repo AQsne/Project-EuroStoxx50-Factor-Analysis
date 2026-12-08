@@ -6,20 +6,143 @@ Analyse empirique des facteurs associés aux rendements mensuels de l’EURO STO
 
 Quelle part des variations mensuelles de l’EURO STOXX 50 est associée aux facteurs actions européens, au change EUR/USD et aux variations des taux souverains de la zone euro ?
 
-L’analyse construit un échantillon mensuel à partir des dernières observations disponibles de chaque mois, puis estime le rendement excédentaire de l’indice à partir de neuf variables explicatives : les cinq facteurs européens de Fama–French, le momentum, le rendement EUR/USD et les variations des taux souverains AAA à 2 ans et à 10 ans.
+La variable expliquée est le rendement mensuel excédentaire de l’indice :
 
-## Principaux résultats
+`eurostoxx_excess = rendement de l’EURO STOXX 50 − taux sans risque`.
 
-Les résultats ci-dessous sont ceux du notebook complet, sur **235 mois communs**, d’avril 2007 à octobre 2026.
+Les neuf variables explicatives sont les cinq facteurs européens de Fama–French, le momentum, le rendement EUR/USD et les variations des taux souverains AAA à 2 ans et à 10 ans.
 
-- Le rendement excédentaire mensuel présente une moyenne de **0,17 %**, un écart-type de **5,02 %** et une volatilité annualisée de **17,40 %**.
-- Les corrélations les plus marquées concernent les taux à 2 ans et à 10 ans (**+0,71**), le marché et l’EUR/USD (**+0,65**) ainsi que la valeur et la rentabilité (**−0,74**).
-- L’OLS atteint un **R² de 93,8 %** sur l’entraînement. Sur la validation, sa RMSE est de **1,38 point** et sa MAE de **1,10 point**, contre 3,65 et 2,88 points pour le modèle naïf.
-- Les facteurs les plus importants dans l’OLS sont le marché (**+5,94 points** pour +1 écart-type), l’EUR/USD (**−2,37 points**), la taille (**−0,80 point**) et le momentum (**−0,29 point**).
-- Avec `alpha = 5`, Ridge atteint un R² de **93,5 %** sur l’entraînement et une RMSE de **1,39 point** sur la validation finale.
-- Les coefficients OLS sont également suivis sur des fenêtres glissantes de 60 mois et par un test de Chow.
+## Données et échantillon
 
-Ces résultats décrivent des associations statistiques sur l’échantillon étudié et n’établissent pas de relation causale.
+Les observations quotidiennes sont ramenées à la dernière observation disponible de chaque mois. La jointure interne des séries conserve **235 mois communs**, d’avril 2007 à octobre 2026. Le découpage temporel utilise **188 mois d’entraînement** et **47 mois de validation finale**.
+
+Le rendement excédentaire mensuel présente :
+
+| Série | Moyenne | Écart-type | Volatilité annualisée |
+| --- | ---: | ---: | ---: |
+| EURO STOXX 50 excédentaire | 0,17 % | 5,02 % | 17,40 % |
+| Marché européen | 0,43 % | 5,40 % | 18,72 % |
+| Taille | −0,01 % | 1,84 % | 6,39 % |
+| Valeur | 0,10 % | 2,78 % | 9,64 % |
+| Rentabilité | 0,27 % | 1,64 % | 5,69 % |
+| Investissement | 0,06 % | 1,55 % | 5,37 % |
+| Momentum | 0,70 % | 3,78 % | 13,08 % |
+| EUR/USD | −0,04 % | 2,63 % | 9,10 % |
+| Taux AAA 10 ans, variation | 0,00 % | 0,21 % | 0,72 % |
+| Taux AAA 2 ans, variation | 0,00 % | 0,20 % | 0,69 % |
+
+Les corrélations les plus fortes sont :
+
+- taux à 2 ans / taux à 10 ans : **+0,71** ;
+- marché / EUR/USD : **+0,65** ;
+- valeur / rentabilité : **−0,74**.
+
+Sur les fenêtres glissantes, la corrélation avec le facteur de marché reste élevée et positive. Les autres corrélations varient davantage et changent parfois de signe.
+
+## Régression OLS
+
+Les facteurs sont standardisés avec les moyennes et écarts-types de l’entraînement. L’OLS atteint un **R² de 93,84 %** et un **R² ajusté de 93,52 %** sur l’entraînement.
+
+Sur la validation finale :
+
+| Modèle | RMSE | MAE |
+| --- | ---: | ---: |
+| OLS | 1,38 point | 1,10 point |
+| Modèle naïf | 3,65 points | 2,88 points |
+
+Les deux erreurs de l’OLS diminuent d’environ 62 % par rapport au modèle naïf.
+
+### Coefficients et significativité
+
+Les erreurs-types sont corrigées avec Newey–West (HAC, trois retards). Les coefficients mesurent l’association avec le rendement excédentaire pour une hausse d’un écart-type du facteur, les autres facteurs étant maintenus constants.
+
+| Variable | Coefficient OLS | p-value HAC | Résultat à 5 % |
+| --- | ---: | ---: | --- |
+| `market_excess` | +0,0594 | < 0,0001 | Significatif |
+| `size` | −0,0080 | < 0,0001 | Significatif |
+| `value` | +0,0022 | 0,3056 | Non significatif |
+| `profitability` | −0,0023 | 0,1307 | Non significatif |
+| `investment` | +0,0009 | 0,5150 | Non significatif |
+| `momentum` | −0,0029 | 0,0324 | Significatif |
+| `eurusd_return` | −0,0237 | < 0,0001 | Significatif |
+| `yield_10y_change` | −0,0016 | 0,2488 | Non significatif |
+| `yield_2y_change` | +0,0022 | 0,1116 | Non significatif |
+
+Le marché est le facteur dominant : +1 écart-type est associé à **+5,94 points** de rendement estimé. Pour l’EUR/USD, l’association est de **−2,37 points**. Le momentum est le facteur le plus proche du seuil de 5 % parmi les coefficients significatifs (`p = 0,0324`).
+
+## Diagnostics des résidus
+
+Les diagnostics sont réalisés sur les résidus de l’échantillon d’entraînement.
+
+### Autocorrélation : test de Ljung–Box
+
+| Horizon | Statistique | p-value | Conclusion |
+| --- | ---: | ---: | --- |
+| 3 mois | 1,7448 | 0,6270 | Pas de rejet de l’absence d’autocorrélation |
+| 6 mois | 3,5890 | 0,7321 | Pas de rejet de l’absence d’autocorrélation |
+
+### Hétéroscédasticité : test de White
+
+| Version du test | Statistique | p-value | Conclusion |
+| --- | ---: | ---: | --- |
+| White LM | 47,3804 | 0,7258 | Pas de rejet de l’homoscédasticité |
+| White F | 0,8299 | 0,7798 | Pas de rejet de l’homoscédasticité |
+
+Les p-values sont donc supérieures à 5 %. Les résidus ne présentent pas, dans les tests retenus, d’autocorrélation détectable jusqu’à six mois ni d’hétéroscédasticité détectable. La correction HAC reste utilisée pour obtenir une inférence prudente.
+
+## Test de Wald conjoint
+
+Le test de Wald, avec correction HAC, évalue :
+
+`H0 : les neuf coefficients factoriels sont simultanément nuls`.
+
+- Statistique F : **367,7437** ;
+- p-value : **5,222 × 10⁻¹¹⁰** ;
+- conclusion : rejet de H0 au seuil de 5 %.
+
+Les neuf facteurs sont donc significatifs collectivement, même si certains ne le sont pas individuellement.
+
+## Comparaison avec Ridge
+
+Ridge pénalise l’amplitude des neuf coefficients standardisés. La validation temporelle teste **50 valeurs de `alpha`**, sur **cinq périodes**, avec des fenêtres de validation de **24 mois**. Les 20 % de mois les plus récents restent réservés à la comparaison finale.
+
+La RMSE moyenne de validation est minimale pour **`alpha = 0,0001`**, la plus petite valeur testée. Cette valeur donne un modèle presque équivalent à l’OLS. Pour étudier l’effet d’une pénalisation plus marquée, le notebook retient ensuite manuellement **`alpha = 5`**.
+
+### Résultats Ridge avec `alpha = 5`
+
+| Modèle | R² entraînement | R² ajusté entraînement | RMSE validation | MAE validation |
+| --- | ---: | ---: | ---: | ---: |
+| Ridge | 93,55 % | 93,22 % | 1,39 point | 1,14 point |
+| OLS | 93,84 % | 93,52 % | 1,38 point | 1,10 point |
+| Modèle naïf | — | — | 3,65 points | 2,88 points |
+
+Ridge reste nettement meilleur que le modèle naïf, mais l’OLS conserve un léger avantage sur cette validation.
+
+| Variable | Coefficient OLS | Coefficient Ridge (`alpha = 5`) |
+| --- | ---: | ---: |
+| `market_excess` | +0,0594 | +0,0548 |
+| `size` | −0,0080 | −0,0082 |
+| `value` | +0,0022 | +0,0042 |
+| `profitability` | −0,0023 | −0,0015 |
+| `investment` | +0,0009 | −0,0005 |
+| `momentum` | −0,0029 | −0,0036 |
+| `eurusd_return` | −0,0237 | −0,0207 |
+| `yield_10y_change` | −0,0016 | −0,0018 |
+| `yield_2y_change` | +0,0022 | +0,0024 |
+
+La pénalisation réduit notamment l’exposition au marché de **+5,94 à +5,48 points** et l’exposition à l’EUR/USD de **−2,37 à −2,07 points** pour une hausse d’un écart-type. Elle peut aussi redistribuer les poids entre facteurs corrélés : le coefficient de valeur augmente et celui de l’investissement change de signe tout en restant proche de zéro.
+
+## Expositions dans le temps
+
+Les coefficients OLS sont réestimés sur des fenêtres glissantes de **60 mois**, avec la même standardisation que sur l’entraînement.
+
+- L’exposition au marché reste positive et augmente approximativement de **+0,050 en 2012** à **+0,066 en fin de période**.
+- L’exposition à l’EUR/USD reste négative : elle passe approximativement de **−0,019** au début à **−0,033 vers 2018–2019**, puis remonte vers **−0,025**.
+- Les autres expositions sont plus faibles et plus volatiles, avec des changements de signe.
+
+### À propos du test de Chow
+
+Le notebook complet explique la logique d’un test de Chow, mais ses cellules exécutées s’arrêtent après le calcul et le graphique des coefficients glissants : **aucune statistique ni p-value de Chow n’est affichée dans ses sorties**. La fonction `test_chow` est néanmoins disponible dans `fonctions/b_analyses.py` et appelée par le notebook modularisé `02_ridge_et_stabilite.ipynb`.
 
 ## Structure du dépôt
 
@@ -39,26 +162,12 @@ Ces résultats décrivent des associations statistiques sur l’échantillon ét
 └── requirements.txt
 ```
 
-Le notebook `euro-stoxx-50-analyse-factorielle.ipynb` conserve l’analyse complète et ses sorties. Les deux notebooks numérotés proposent le même projet avec un découpage plus reproductible entre collecte, analyses et graphiques, inspiré du projet ETF.
+Le notebook `euro-stoxx-50-analyse-factorielle.ipynb` conserve l’analyse complète et ses sorties. Les deux notebooks numérotés proposent un découpage entre collecte, analyses et graphiques, inspiré du projet ETF.
 
-## Modules
-
-- `a_donnees.py` télécharge les séries Yahoo Finance, Fama–French et BCE puis construit l’échantillon mensuel ;
-- `b_analyses.py` regroupe les statistiques descriptives, OLS, Ridge, diagnostics, coefficients glissants et test de Chow ;
-- `c_graphiques.py` centralise les visualisations utilisées dans les notebooks.
-
-## Exécution
-
-```bash
-pip install -r requirements.txt
-jupyter notebook notebooks/01_donnees_et_ols.ipynb
-jupyter notebook notebooks/02_ridge_et_stabilite.ipynb
-```
-
-Une réexécution nécessite un accès internet aux sources de données.
-
-## Sources
+## Sources et limites
 
 - Prix de clôture de `^STOXX50E` : [Yahoo Finance](https://finance.yahoo.com/quote/%5ESTOXX50E/) et [STOXX](https://stoxx.com/index/sx5e/) ;
 - facteurs européens de Fama–French et momentum : [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library.html) ;
 - EUR/USD et courbes souveraines AAA : [ECB Data Portal](https://data.ecb.europa.eu/).
+
+Les données sont téléchargées à l’exécution. Les résultats sont dépendants de la date de téléchargement et décrivent des associations statistiques ; ils n’établissent pas de causalité. Les facteurs sont observés sur les mêmes mois que la cible dans la validation : les performances présentées sont donc une évaluation statistique conditionnelle, pas un backtest de prévision strictement hors échantillon.
