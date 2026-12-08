@@ -50,8 +50,6 @@ Sur la validation finale :
 
 Les deux erreurs de l’OLS diminuent d’environ 62 % par rapport au modèle naïf.
 
-Le **R² de validation OLS** est également calculé et affiché dans le notebook `01_donnees_et_ols.ipynb`, dans la ligne **« R² »** du tableau `tableau_performance`. Il complète le R² d’entraînement : il mesure la part de variance expliquée sur les **47 mois jamais utilisés pour estimer les coefficients**. Il doit être interprété avec les RMSE et MAE, car un R² de validation faible ou négatif signale que le modèle ne fait pas mieux qu’une prédiction constante sur cette période.
-
 ### Coefficients et significativité
 
 Les erreurs-types sont corrigées avec Newey–West (HAC, trois retards). Les coefficients mesurent l’association avec le rendement excédentaire pour une hausse d’un écart-type du facteur, les autres facteurs étant maintenus constants.
