@@ -168,15 +168,6 @@ La validation temporelle teste 50 valeurs logarithmiques entre **0,0001 et 1 000
 
 Le notebook retient ensuite manuellement **`alpha = 5`** comme expérience de régularisation visible, et non comme optimum automatique. Ce choix permet de mesurer l’effet d’une pénalisation plus forte sur les coefficients corrélés, tout en conservant une performance proche de l’OLS sur la validation : RMSE de 1,39 contre 1,38 point.
 
-## Limites économétriques et données
+## Limite principale
 
-- **Prévision contemporaine.** Les facteurs explicatifs sont observés sur les mêmes mois que le rendement de l’indice. Le modèle est donc surtout un modèle d’attribution/exposition conditionnelle, pas un modèle de prévision disponible en début de mois.
-- **R² d’entraînement.** Le R² élevé est calculé sur l’échantillon d’estimation et peut surestimer la performance hors échantillon ; les erreurs de validation doivent être privilégiées.
-- **Échantillon limité.** 235 observations mensuelles représentent une période longue mais un nombre de points encore limité pour neuf facteurs, des tests individuels et des tests de stabilité.
-- **Tests multiples.** Neuf coefficients sont testés séparément. La significativité de `momentum` à `p = 0,0324` doit être interprétée avec prudence si aucune correction des tests multiples n’est appliquée.
-- **Diagnostics.** Les p-values de Ljung–Box et de White ne rejettent pas les hypothèses nulles, mais ces tests ont une puissance limitée sur un échantillon mensuel de cette taille. L’absence de rejet ne prouve pas l’absence d’autocorrélation ou d’hétéroscédasticité.
-- **Correction HAC.** Newey–West est utilisé avec trois retards ; ce choix couvre une courte dépendance mensuelle mais ne garantit pas la robustesse à toutes les formes de dépendance temporelle.
-- **Fenêtres glissantes.** Deux fenêtres de 60 mois successives partagent 59 observations. Les coefficients successifs sont donc fortement dépendants et ne constituent pas une série de 176 estimations indépendantes.
-- **Choix de Ridge.** `alpha = 5` est un choix pédagogique et économique pour visualiser la contraction des coefficients ; ce n’est pas le minimum de la validation temporelle.
-- **Sources et conventions.** Yahoo Finance, Kenneth French et la BCE n’utilisent pas nécessairement les mêmes conventions de calendrier, de valorisation ou de révision. Les résultats peuvent varier après une nouvelle extraction.
 - **Causalité.** Les coefficients et corrélations décrivent des associations conditionnelles. Ils ne démontrent pas qu’un facteur cause les rendements de l’EURO STOXX 50.
