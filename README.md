@@ -14,7 +14,7 @@ Les neuf variables explicatives sont les cinq facteurs européens de Fama–Fren
 
 ## Données et échantillon
 
-Les observations quotidiennes sont ramenées à la dernière observation disponible de chaque mois. La jointure interne des séries conserve **235 mois communs**, d’avril 2007 à octobre 2026. Le découpage temporel utilise **188 mois d’entraînement** et **47 mois de validation finale**.
+Les observations quotidiennes sont ramenées à la dernière observation disponible de chaque mois. La jointure interne des séries conserve **235 mois communs**, d’avril 2007 à octobre 2026. Le découpage temporel, de 80% des données pour l'entraînement et 20% pour la validation, utilise **188 mois d’entraînement** et **47 mois de validation finale**.
 
 | Série | Moyenne | Écart-type | Volatilité annualisée |
 | --- | ---: | ---: | ---: |
