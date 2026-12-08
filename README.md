@@ -152,15 +152,7 @@ Le **R² OLS de 93,84 %** est très élevé sur l’échantillon d’entraîneme
 
 La validation finale est donc plus informative : l’OLS obtient une RMSE de **1,38 point** et une MAE de **1,10 point**, contre 3,65 et 2,88 points pour le modèle naïf. Le modèle apporte ainsi un gain important sur cette période de validation, mais il ne s’agit pas d’un backtest de trading strictement hors échantillon.
 
-## Corrélations glissantes
 
-La corrélation glissante est calculée sur des fenêtres de **60 mois** entre le rendement excédentaire et chacun des neuf facteurs. Le notebook `01_donnees_et_ols.ipynb` affiche désormais un tableau donnant, pour chaque facteur, le minimum, le maximum et la dernière corrélation glissante, en plus du graphique complet.
-
-La lecture des sorties du notebook est la suivante :
-
-- la corrélation avec `market_excess` reste positive et élevée sur les fenêtres observées ;
-- les corrélations avec les autres facteurs sont plus instables et peuvent changer de signe ;
-- une corrélation glissante décrit une association bivariée locale ; elle ne mesure pas l’exposition partielle du modèle OLS et ne permet pas d’inférer une causalité.
 
 ## Pourquoi choisir `alpha = 5` ?
 
