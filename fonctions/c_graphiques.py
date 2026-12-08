@@ -13,6 +13,20 @@ def tracer_heatmap_correlations(dataset):
     return fig
 
 
+def tracer_correlation_glissante(dataset, target, factor, window=60):
+    """Trace la corrélation glissante entre la cible et un facteur."""
+    correlation = dataset[target].rolling(window).corr(dataset[factor])
+    fig, ax = plt.subplots(figsize=(12, 4))
+    ax.plot(correlation.index, correlation, color="darkred")
+    ax.axhline(0, color="black", linewidth=0.7)
+    ax.set_title(f"Corrélation glissante sur {window} mois : {target} / {factor}")
+    ax.set_ylabel("Corrélation")
+    ax.set_ylim(-1, 1)
+    ax.grid(True, alpha=0.25)
+    fig.tight_layout()
+    return fig
+
+
 def tracer_predictions(y, prediction, titre="Rendements observés et estimés"):
     """Compare une série observée à une série de prédictions."""
     fig, ax = plt.subplots(figsize=(12, 5))
