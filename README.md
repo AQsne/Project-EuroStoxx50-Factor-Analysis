@@ -63,25 +63,3 @@ Des régressions OLS glissantes sont estimées sur des fenêtres de 60 mois afin
 - EUR/USD et courbes souveraines AAA à 2 ans et 10 ans : [ECB Data Portal](https://data.ecb.europa.eu/).
 
 Les données sont téléchargées à l’exécution du notebook. Les résultats décrivent des associations statistiques sur l’échantillon étudié et n’établissent pas de relation causale.
-
-## Structure du dépôt
-
-```text
-.
-├── notebooks/
-│   └── euro-stoxx-50-analyse-factorielle.ipynb
-├── .gitignore
-├── README.md
-└── requirements.txt
-```
-
-## Exécution
-
-Installer les dépendances puis ouvrir le notebook dans Jupyter :
-
-```bash
-pip install -r requirements.txt
-jupyter notebook notebooks/euro-stoxx-50-analyse-factorielle.ipynb
-```
-
-Le notebook contient déjà les sorties et graphiques de l’analyse. Une réexécution nécessite un accès internet aux sources de données.
