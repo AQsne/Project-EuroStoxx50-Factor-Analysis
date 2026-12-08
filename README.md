@@ -39,7 +39,7 @@ Sur les fenêtres glissantes, la corrélation avec le facteur de marché reste �
 
 ## Régression OLS
 
-Les facteurs sont standardisés avec les moyennes et écarts-types de l’entraînement. L’OLS atteint un **R² de 93,84 %** et un **R² ajusté de 93,52 %** sur l’entraînement.
+Les facteurs sont standardisés avec les moyennes et écarts-types de l’entraînement. L’OLS atteint un **R² de 94 %** et un **R² ajusté de 93,5 %** sur l’entraînement. Sur les données de validation on obtient un R² d'environ **85%**. Cela reste très élevé, les neuf facteurs rendant donc compte de **85%** de la variabilité du rendement étudié.
 
 Sur la validation finale :
 
