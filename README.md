@@ -70,23 +70,40 @@ Le marché est le facteur dominant : +1 écart-type est associé à **+5,94 poin
 
 ## Diagnostics des résidus
 
-Les diagnostics sont réalisés sur les résidus de l’échantillon d’entraînement.
+Les tests sont appliqués aux **résidus de l’échantillon d’entraînement**. Ils répondent à deux questions distinctes :
 
-### Autocorrélation : test de Ljung–Box
+- les erreurs sont-elles encore liées entre elles dans le temps ?
+- leur variance reste-t-elle approximativement constante ?
 
-| Horizon | Statistique | p-value | Conclusion |
+Le seuil de décision retenu est **5 %**. Une p-value supérieure à 5 % conduit à **ne pas rejeter** l’hypothèse nulle ; elle ne prouve pas que cette hypothèse est vraie.
+
+### 1. Autocorrélation : test de Ljung–Box
+
+L’hypothèse nulle du test de Ljung–Box est l’absence d’autocorrélation des résidus jusqu’à l’horizon considéré. Une p-value faible signalerait une information temporelle laissée dans les erreurs.
+
+| Horizon | Statistique | p-value | Décision à 5 % |
 | --- | ---: | ---: | --- |
-| 3 mois | 1,7448 | 0,6270 | Pas de rejet de l’absence d’autocorrélation |
-| 6 mois | 3,5890 | 0,7321 | Pas de rejet de l’absence d’autocorrélation |
+| 3 mois | 1,7448 | 0,6270 | Non-rejet de H0 |
+| 6 mois | 3,5890 | 0,7321 | Non-rejet de H0 |
 
-### Hétéroscédasticité : test de White
+Les deux p-values sont largement supérieures à 5 %. Les résidus ne présentent donc pas d’autocorrélation détectable jusqu’à six mois dans cet échantillon.
 
-| Version du test | Statistique | p-value | Conclusion |
+### 2. Hétéroscédasticité : test de White
+
+Le test de White vérifie l’hypothèse nulle d’une variance constante des résidus. Une p-value faible indiquerait que la dispersion des erreurs dépend du niveau des facteurs ou des valeurs ajustées.
+
+| Version du test | Statistique | p-value | Décision à 5 % |
 | --- | ---: | ---: | --- |
-| White LM | 47,3804 | 0,7258 | Pas de rejet de l’homoscédasticité |
-| White F | 0,8299 | 0,7798 | Pas de rejet de l’homoscédasticité |
+| White LM | 47,3804 | 0,7258 | Non-rejet de H0 |
+| White F | 0,8299 | 0,7798 | Non-rejet de H0 |
 
-Les p-values sont donc supérieures à 5 %. Les résidus ne présentent pas, dans les tests retenus, d’autocorrélation détectable jusqu’à six mois ni d’hétéroscédasticité détectable. La correction HAC reste utilisée pour obtenir une inférence prudente.
+Les deux versions conduisent au même diagnostic : aucune hétéroscédasticité n’est détectée par le test de White au seuil de 5 %.
+
+### Conclusion et précautions
+
+Les tests retenus ne mettent donc en évidence **ni autocorrélation des résidus ni hétéroscédasticité**. Cela renforce la lecture des résultats OLS, mais ne garantit pas que les erreurs soient parfaitement indépendantes et homoscédastiques : l’absence de rejet peut aussi venir d’une puissance statistique limitée avec 188 mois d’entraînement.
+
+Par prudence, les coefficients et le test de Wald sont présentés avec des erreurs-types **Newey–West (HAC, trois retards)**. Cette correction protège l’inférence contre une dépendance temporelle ou une variance non constante de faible ampleur, sans remplacer l’analyse économique des résidus.
 
 ## Test de Wald conjoint
 
