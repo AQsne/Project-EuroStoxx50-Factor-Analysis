@@ -162,4 +162,4 @@ Le notebook retient ensuite manuellement **`alpha = 5`** comme expérience de r�
 
 ## Limite principale
 
-- **Causalité.** Les coefficients et corrélations décrivent des associations conditionnelles. Ils ne démontrent pas qu’un facteur cause les rendements de l’EURO STOXX 50.
+- **Causalité :** Les coefficients et corrélations décrivent des associations conditionnelles. Ils ne démontrent pas qu’un facteur cause les rendements de l’EURO STOXX 50.
