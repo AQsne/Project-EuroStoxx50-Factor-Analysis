@@ -79,25 +79,25 @@ Le seuil de décision retenu est **5 %**. Une p-value supérieure à 5 % conduit
 
 ### 1. Autocorrélation : test de Ljung–Box
 
-L’hypothèse nulle du test de Ljung–Box est l’absence d’autocorrélation des résidus jusqu’à l’horizon considéré. Une p-value faible signalerait une information temporelle laissée dans les erreurs.
+L’hypothèse nulle du test de Ljung–Box est : **les résidus ne sont pas autocorrélés jusqu’à l’horizon testé**. Une p-value inférieure à 5 % conduirait à rejeter cette hypothèse.
 
-| Horizon | Statistique | p-value | Décision à 5 % |
-| --- | ---: | ---: | --- |
-| 3 mois | 1,7448 | 0,6270 | Non-rejet de H0 |
-| 6 mois | 3,5890 | 0,7321 | Non-rejet de H0 |
+| Horizon testé | Statistique | p-value | Décision statistique | Lecture des résidus |
+| --- | ---: | ---: | --- | --- |
+| 3 mois | 1,7448 | 0,6270 | H0 non rejetée | Aucune autocorrélation détectée jusqu’à 3 mois |
+| 6 mois | 3,5890 | 0,7321 | H0 non rejetée | Aucune autocorrélation détectée jusqu’à 6 mois |
 
-Les deux p-values sont largement supérieures à 5 %. Les résidus ne présentent donc pas d’autocorrélation détectable jusqu’à six mois dans cet échantillon.
+Les p-values sont très supérieures à 5 %. On **ne détecte donc pas de dépendance temporelle** dans les résidus jusqu’à six mois. Cette conclusion signifie que l’échantillon ne fournit pas suffisamment d’éléments pour rejeter l’absence d’autocorrélation ; elle ne constitue pas une preuve absolue d’indépendance.
 
 ### 2. Hétéroscédasticité : test de White
 
-Le test de White vérifie l’hypothèse nulle d’une variance constante des résidus. Une p-value faible indiquerait que la dispersion des erreurs dépend du niveau des facteurs ou des valeurs ajustées.
+Le test de White pose l’hypothèse nulle suivante : **la variance des résidus est constante**. Une p-value inférieure à 5 % conduirait à rejeter l’homoscédasticité en faveur d’une hétéroscédasticité.
 
-| Version du test | Statistique | p-value | Décision à 5 % |
-| --- | ---: | ---: | --- |
-| White LM | 47,3804 | 0,7258 | Non-rejet de H0 |
-| White F | 0,8299 | 0,7798 | Non-rejet de H0 |
+| Version du test | Statistique | p-value | Décision statistique | Lecture des résidus |
+| --- | ---: | ---: | --- | --- |
+| White LM | 47,3804 | 0,7258 | H0 non rejetée | Aucune hétéroscédasticité détectée |
+| White F | 0,8299 | 0,7798 | H0 non rejetée | Variance résiduelle compatible avec l’homoscédasticité |
 
-Les deux versions conduisent au même diagnostic : aucune hétéroscédasticité n’est détectée par le test de White au seuil de 5 %.
+Les deux versions du test aboutissent à la même conclusion : **aucune hétéroscédasticité n’est détectée au seuil de 5 %**. Là encore, il s’agit d’un non-rejet de l’hypothèse de variance constante, et non d’une démonstration qu’elle est parfaitement vérifiée.
 
 ### Conclusion et précautions
 
