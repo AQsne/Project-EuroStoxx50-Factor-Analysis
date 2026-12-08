@@ -27,6 +27,20 @@ def tracer_correlation_glissante(dataset, target, factor, window=60):
     return fig
 
 
+def tracer_correlations_glissantes(correlations):
+    """Trace les corrélations glissantes avec la cible pour tous les facteurs."""
+    fig, ax = plt.subplots(figsize=(13, 6))
+    correlations.plot(ax=ax)
+    ax.axhline(0, color="black", linewidth=0.8)
+    ax.set_title("Corrélations glissantes sur 60 mois avec l’EURO STOXX 50")
+    ax.set_ylabel("Corrélation")
+    ax.set_ylim(-1, 1)
+    ax.grid(True, alpha=0.25)
+    ax.legend(loc="center left", bbox_to_anchor=(1, 0.5))
+    fig.tight_layout()
+    return fig
+
+
 def tracer_predictions(y, prediction, titre="Rendements observés et estimés"):
     """Compare une série observée à une série de prédictions."""
     fig, ax = plt.subplots(figsize=(12, 5))

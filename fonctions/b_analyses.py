@@ -21,6 +21,16 @@ def statistiques_descriptives(dataset):
     return statistiques
 
 
+def correlations_glissantes(dataset, window=60):
+    """Calcule les corrélations glissantes entre la cible et chaque facteur."""
+    correlations = pd.DataFrame(index=dataset.index)
+    for factor in FACTOR_COLUMNS:
+        correlations[factor] = dataset[TARGET_COLUMN].rolling(window).corr(
+            dataset[factor]
+        )
+    return correlations
+
+
 def preparer_train_test(dataset, train_fraction=0.8):
     """Standardise les facteurs sur l'entraînement et sépare validation finale."""
     n_train = int(len(dataset) * train_fraction)

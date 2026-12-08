@@ -144,3 +144,39 @@ Les coefficients OLS sont réestimés sur des fenêtres glissantes de **60 mois*
 - Facteurs européens de Fama–French et Momentum : [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library.html) ;
 - EUR/USD et courbes souveraines AAA : [ECB Data Portal](https://data.ecb.europa.eu/).
 
+
+
+## Interprétation des résultats
+
+Le **R² OLS de 93,84 %** est très élevé sur l’échantillon d’entraînement : les neuf facteurs expliquent une grande partie de la dispersion mensuelle de l’EURO STOXX 50 dans cette période. Il ne faut toutefois pas le lire comme une preuve de qualité prédictive. Les facteurs sont observés sur les mêmes mois que la cible et le R² est calculé sur les 188 mois utilisés pour estimer le modèle.
+
+La validation finale est donc plus informative : l’OLS obtient une RMSE de **1,38 point** et une MAE de **1,10 point**, contre 3,65 et 2,88 points pour le modèle naïf. Le modèle apporte ainsi un gain important sur cette période de validation, mais il ne s’agit pas d’un backtest de trading strictement hors échantillon.
+
+## Corrélations glissantes
+
+La corrélation glissante est calculée sur des fenêtres de **60 mois** entre le rendement excédentaire et chacun des neuf facteurs. Le notebook `01_donnees_et_ols.ipynb` affiche désormais un tableau donnant, pour chaque facteur, le minimum, le maximum et la dernière corrélation glissante, en plus du graphique complet.
+
+La lecture des sorties du notebook est la suivante :
+
+- la corrélation avec `market_excess` reste positive et élevée sur les fenêtres observées ;
+- les corrélations avec les autres facteurs sont plus instables et peuvent changer de signe ;
+- une corrélation glissante décrit une association bivariée locale ; elle ne mesure pas l’exposition partielle du modèle OLS et ne permet pas d’inférer une causalité.
+
+## Pourquoi choisir `alpha = 5` ?
+
+La validation temporelle teste 50 valeurs logarithmiques entre **0,0001 et 1 000**, sur cinq plis chronologiques de 24 mois. La RMSE moyenne est minimale pour **`alpha = 0,0001`**, la plus petite valeur testée : le réglage statistiquement préféré est donc presque équivalent à l’OLS.
+
+Le notebook retient ensuite manuellement **`alpha = 5`** comme expérience de régularisation visible, et non comme optimum automatique. Ce choix permet de mesurer l’effet d’une pénalisation plus forte sur les coefficients corrélés, tout en conservant une performance proche de l’OLS sur la validation : RMSE de 1,39 contre 1,38 point.
+
+## Limites économétriques et données
+
+- **Prévision contemporaine.** Les facteurs explicatifs sont observés sur les mêmes mois que le rendement de l’indice. Le modèle est donc surtout un modèle d’attribution/exposition conditionnelle, pas un modèle de prévision disponible en début de mois.
+- **R² d’entraînement.** Le R² élevé est calculé sur l’échantillon d’estimation et peut surestimer la performance hors échantillon ; les erreurs de validation doivent être privilégiées.
+- **Échantillon limité.** 235 observations mensuelles représentent une période longue mais un nombre de points encore limité pour neuf facteurs, des tests individuels et des tests de stabilité.
+- **Tests multiples.** Neuf coefficients sont testés séparément. La significativité de `momentum` à `p = 0,0324` doit être interprétée avec prudence si aucune correction des tests multiples n’est appliquée.
+- **Diagnostics.** Les p-values de Ljung–Box et de White ne rejettent pas les hypothèses nulles, mais ces tests ont une puissance limitée sur un échantillon mensuel de cette taille. L’absence de rejet ne prouve pas l’absence d’autocorrélation ou d’hétéroscédasticité.
+- **Correction HAC.** Newey–West est utilisé avec trois retards ; ce choix couvre une courte dépendance mensuelle mais ne garantit pas la robustesse à toutes les formes de dépendance temporelle.
+- **Fenêtres glissantes.** Deux fenêtres de 60 mois successives partagent 59 observations. Les coefficients successifs sont donc fortement dépendants et ne constituent pas une série de 176 estimations indépendantes.
+- **Choix de Ridge.** `alpha = 5` est un choix pédagogique et économique pour visualiser la contraction des coefficients ; ce n’est pas le minimum de la validation temporelle.
+- **Sources et conventions.** Yahoo Finance, Kenneth French et la BCE n’utilisent pas nécessairement les mêmes conventions de calendrier, de valorisation ou de révision. Les résultats peuvent varier après une nouvelle extraction.
+- **Causalité.** Les coefficients et corrélations décrivent des associations conditionnelles. Ils ne démontrent pas qu’un facteur cause les rendements de l’EURO STOXX 50.
