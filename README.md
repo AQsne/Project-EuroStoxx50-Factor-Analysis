@@ -68,7 +68,7 @@ Les erreurs-types sont corrigées avec Newey–West (HAC, trois retards). Les co
 
 Le marché est le facteur dominant : +1 écart-type est associé à **+5,94 points** de rendement estimé. Pour l’EUR/USD, l’association est de **−2,37 points**. Le momentum est le facteur le plus proche du seuil de 5 % parmi les coefficients significatifs (`p = 0,0324`).
 
-## Test de Wald conjoint
+### Test de Wald conjoint
 
 Le test de Wald, avec correction HAC, évalue :
 
