@@ -140,34 +140,9 @@ Les coefficients OLS sont réestimés sur des fenêtres glissantes de **60 mois*
 - L’exposition à l’EUR/USD reste négative : elle passe approximativement de **−0,019** au début à **−0,033 vers 2018–2019**, puis remonte vers **−0,025**.
 - Les autres expositions sont plus faibles et plus volatiles, avec des changements de signe.
 
-### À propos du test de Chow
-
-Le notebook complet explique la logique d’un test de Chow, mais ses cellules exécutées s’arrêtent après le calcul et le graphique des coefficients glissants : **aucune statistique ni p-value de Chow n’est affichée dans ses sorties**. La fonction `test_chow` est néanmoins disponible dans `fonctions/b_analyses.py` et appelée par le notebook modularisé `02_ridge_et_stabilite.ipynb`.
-
-## Structure du dépôt
-
-```text
-.
-├── fonctions/
-│   ├── a_donnees.py
-│   ├── b_analyses.py
-│   ├── c_graphiques.py
-│   └── __init__.py
-├── notebooks/
-│   ├── 01_donnees_et_ols.ipynb
-│   ├── 02_ridge_et_stabilite.ipynb
-│   └── euro-stoxx-50-analyse-factorielle.ipynb
-├── .gitignore
-├── README.md
-└── requirements.txt
-```
-
-Le notebook `euro-stoxx-50-analyse-factorielle.ipynb` conserve l’analyse complète et ses sorties. Les deux notebooks numérotés proposent un découpage entre collecte, analyses et graphiques, inspiré du projet ETF.
-
 ## Sources et limites
 
 - Prix de clôture de `^STOXX50E` : [Yahoo Finance](https://finance.yahoo.com/quote/%5ESTOXX50E/) et [STOXX](https://stoxx.com/index/sx5e/) ;
 - facteurs européens de Fama–French et momentum : [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library.html) ;
 - EUR/USD et courbes souveraines AAA : [ECB Data Portal](https://data.ecb.europa.eu/).
 
-Les données sont téléchargées à l’exécution. Les résultats sont dépendants de la date de téléchargement et décrivent des associations statistiques ; ils n’établissent pas de causalité. Les facteurs sont observés sur les mêmes mois que la cible dans la validation : les performances présentées sont donc une évaluation statistique conditionnelle, pas un backtest de prévision strictement hors échantillon.
