@@ -1,4 +1,4 @@
-# Facteurs de risque et rendement de l’EURO STOXX 50
+# Facteurs explicatifs et rendement de l’EURO STOXX 50
 
 Analyse empirique des facteurs associés aux rendements mensuels de l’EURO STOXX 50, à l’aide de régressions OLS et Ridge.
 
