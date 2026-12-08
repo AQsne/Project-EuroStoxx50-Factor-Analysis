@@ -143,6 +143,6 @@ Les coefficients OLS sont réestimés sur des fenêtres glissantes de **60 mois*
 ## Sources et limites
 
 - Prix de clôture de `^STOXX50E` : [Yahoo Finance](https://finance.yahoo.com/quote/%5ESTOXX50E/) et [STOXX](https://stoxx.com/index/sx5e/) ;
-- facteurs européens de Fama–French et momentum : [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library.html) ;
+- Facteurs européens de Fama–French et Momentum : [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library.html) ;
 - EUR/USD et courbes souveraines AAA : [ECB Data Portal](https://data.ecb.europa.eu/).
 
