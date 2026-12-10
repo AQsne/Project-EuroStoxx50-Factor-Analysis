@@ -2,7 +2,6 @@
 
 from io import StringIO
 
-import numpy as np
 import pandas as pd
 import requests
 import yfinance as yf
@@ -76,7 +75,7 @@ def _taux_sans_risque_eur(start_date, session):
     )
     taux_annuel_debut_mois = taux["taux_aaa_3m"].shift(1) / 100
     fraction_annee = taux["date"].dt.days_in_month / 365
-    taux["risk_free_eur"] = np.expm1(taux_annuel_debut_mois * fraction_annee)
+    taux["risk_free_eur"] = taux_annuel_debut_mois * fraction_annee
     return taux[["date", "risk_free_eur"]].dropna()
 
 

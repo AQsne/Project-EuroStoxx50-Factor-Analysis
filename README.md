@@ -6,7 +6,7 @@ Analyse empirique des facteurs associés aux rendements mensuels de l’EURO STO
 
 Quelle part des variations du rendement mensuel excédentaire de l’EURO STOXX 50 est associée aux facteurs actions européens, au change EUR/USD et aux variations des taux souverains de la zone euro ?
 
-La variable expliquée est le rendement mensuel de l’indice prix en euros, diminué d’un rendement sans risque en euros. Le proxy retenu est le taux spot souverain AAA de la zone euro à trois mois, publié en pourcentage annuel par la BCE. Pour chaque mois, le taux de la dernière observation du mois précédent est converti en rendement sur le nombre de jours calendaires du mois étudié. Si `y` est le taux annuel exprimé en décimal et `d` le nombre de jours du mois, le rendement mensuel vaut `exp(y × d / 365) − 1`. Sur l’échantillon, ce rendement moyen est de **0,0625 % par mois**.
+Le rendement excédentaire est le rendement mensuel de l’EURO STOXX 50 en euros diminué du taux souverain AAA à trois mois de la BCE, observé à la fin du mois précédent et ramené à la durée du mois au prorata des jours calendaires sur une base de 365 jours.
 
 Les neuf variables explicatives sont les cinq facteurs européens de Fama–French, le momentum, le rendement EUR/USD et les variations des taux souverains AAA à 2 et à 10 ans. Les facteurs French sont utilisés dans leur définition publiée en USD, y compris le facteur de marché `Mkt−RF`.
 
@@ -50,16 +50,16 @@ Chaque coefficient mesure l’association avec le rendement excédentaire pour u
 | Marché (`market_excess`) | +0,0594 | **< 0,0001** | +0,0548 |
 | Taille (`size`) | −0,0082 | **< 0,0001** | −0,0083 |
 | Valeur (`value`) | +0,0022 | 0,3132 | +0,0041 |
-| Rentabilité (`profitability`) | −0,0025 | 0,0987 | −0,0017 |
+| Rentabilité (`profitability`) | −0,0025 | 0,0988 | −0,0017 |
 | Investissement (`investment`) | +0,0007 | 0,6302 | −0,0008 |
 | Momentum (`momentum`) | −0,0028 | **0,0397** | −0,0036 |
 | EUR/USD (`eurusd_return`) | −0,0237 | **< 0,0001** | −0,0207 |
-| Taux 10 ans (`yield_10y_change`) | −0,0018 | 0,2125 | −0,0020 |
-| Taux 2 ans (`yield_2y_change`) | +0,0026 | 0,0667 | +0,0028 |
+| Taux 10 ans (`yield_10y_change`) | −0,0018 | 0,2126 | −0,0020 |
+| Taux 2 ans (`yield_2y_change`) | +0,0026 | 0,0668 | +0,0028 |
 
 Le marché et l’EUR/USD ont les plus grands coefficients standardisés. Une hausse d’un écart-type est associée à **+5,94 points** et **−2,37 points** de rendement excédentaire, respectivement. Avec Ridge, ces valeurs passent à **+5,48** et **−2,07 points**. La taille et le momentum sont également significatifs au seuil de 5 %.
 
-Le test de Wald conjoint avec correction HAC rejette la nullité simultanée des neuf coefficients (**F = 361,2062**, **p = 2,366 × 10⁻¹⁰⁹**).
+Le test de Wald conjoint avec correction HAC rejette la nullité simultanée des neuf coefficients (**F = 361,1918**, **p = 2,374 × 10⁻¹⁰⁹**).
 
 ## Diagnostics des résidus
 
@@ -67,10 +67,10 @@ Les tests portent sur les résidus de l’entraînement. Ljung–Box teste l’a
 
 | Test | Statistique | p-value |
 | --- | ---: | ---: |
-| Ljung–Box à 3 mois | 1,8314 | 0,6081 |
-| Ljung–Box à 6 mois | 3,2917 | 0,7714 |
-| White LM | 47,9852 | 0,7044 |
-| White F | 0,8441 | 0,7578 |
+| Ljung–Box à 3 mois | 1,8315 | 0,6081 |
+| Ljung–Box à 6 mois | 3,2914 | 0,7715 |
+| White LM | 47,9886 | 0,7042 |
+| White F | 0,8442 | 0,7577 |
 
 Les quatre p-values dépassent le seuil de 5 %. Les résultats sont compatibles avec une variance constante et une absence d’autocorrélation jusqu’à six mois. Les erreurs-types HAC restent utilisées pour l’inférence.
 
