@@ -7,7 +7,6 @@ from scipy import stats
 from sklearn.linear_model import LinearRegression, Ridge
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import TimeSeriesSplit
-from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from statsmodels.stats.diagnostic import acorr_ljungbox, het_white
 
@@ -49,7 +48,6 @@ def preparer_train_test(dataset, train_fraction=0.8):
         columns=FACTOR_COLUMNS,
     )
     return {
-        "X_train_raw": train[FACTOR_COLUMNS],
         "X_train": X_train,
         "X_test": X_test,
         "y_train": train[TARGET_COLUMN],
@@ -105,8 +103,6 @@ def diagnostic_residus(model, echantillon, lags=(3, 6)):
         "ljung_box": ljung_box,
         "white_lm_stat": white[0],
         "white_pvalue": white[1],
-        "white_f_stat": white[2],
-        "white_f_pvalue": white[3],
     }
 
 
@@ -114,26 +110,25 @@ def test_wald(echantillon, lags=3):
     """Teste conjointement la nullité des neuf coefficients factoriels."""
     result = regression_hac(echantillon, lags=lags)
     hypotheses = ", ".join(f"{column} = 0" for column in FACTOR_COLUMNS)
-    return result.wald_test(hypotheses, use_f=True, scalar=True)
+    return result.wald_test(hypotheses)
 
 
-def validation_ridge(echantillon, alphas=None, n_splits=5, test_size=None):
+def validation_ridge(echantillon, alphas=None, n_splits=5):
     """Compare les valeurs d'alpha sur plusieurs découpages temporels."""
-    alphas = np.logspace(-4, 2, 50) if alphas is None else np.asarray(alphas)
-    splitter = TimeSeriesSplit(n_splits=n_splits, test_size=test_size)
+    alphas = np.logspace(-4, 3, 50) if alphas is None else np.asarray(alphas)
+    splitter = TimeSeriesSplit(n_splits=n_splits)
     lignes = []
-    X = echantillon["X_train_raw"]
+    X = echantillon["X_train"]
     y = echantillon["y_train"]
     for alpha in alphas:
         erreurs = []
         for train_index, validation_index in splitter.split(X):
-            model = make_pipeline(StandardScaler(), Ridge(alpha=alpha))
-            model.fit(X.iloc[train_index], y.iloc[train_index])
+            model = Ridge(alpha=alpha).fit(X.iloc[train_index], y.iloc[train_index])
             prediction = model.predict(X.iloc[validation_index])
             erreurs.append(
-                mean_squared_error(y.iloc[validation_index], prediction)
+                mean_squared_error(y.iloc[validation_index], prediction) ** 0.5
             )
-        lignes.append({"alpha": alpha, "rmse_moyenne": np.sqrt(np.mean(erreurs))})
+        lignes.append({"alpha": alpha, "rmse_moyenne": np.mean(erreurs)})
     return pd.DataFrame(lignes)
 
 

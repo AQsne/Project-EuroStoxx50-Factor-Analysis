@@ -65,20 +65,6 @@ def _serie_ecb(code, start_date, column_name, transform=None, session=None):
     )
 
 
-def _taux_sans_risque_eur(start_date, session):
-    """Approxime le rendement monétaire du mois par le taux souverain AAA en euros."""
-    taux = _serie_ecb(
-        "YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M",
-        start_date,
-        "taux_aaa_3m",
-        session=session,
-    )
-    taux_annuel_debut_mois = taux["taux_aaa_3m"].shift(1) / 100
-    fraction_annee = taux["date"].dt.days_in_month / 365
-    taux["risk_free_eur"] = taux_annuel_debut_mois * fraction_annee
-    return taux[["date", "risk_free_eur"]].dropna()
-
-
 def _rendement_mensuel_yahoo(ticker, start_date):
     """Télécharge un niveau Yahoo Finance et calcule son rendement mensuel."""
     frame = yf.download(
@@ -120,10 +106,11 @@ def _facteurs_fama_french():
             "HML": "value",
             "RMW": "profitability",
             "CMA": "investment",
+            "RF": "risk_free",
         }
     )
     momentum = momentum.rename(columns={"Unnamed: 0": "date", "WML": "momentum"})
-    factor_columns = FACTOR_COLUMNS[:5]
+    factor_columns = [*FACTOR_COLUMNS[:5], "risk_free"]
     factors = factors[["date", *factor_columns]]
     momentum = momentum[["date", "momentum"]]
     for frame in (factors, momentum):
@@ -175,12 +162,10 @@ def construire_echantillon(start_date=START_DATE):
     yield_2y["yield_2y_change"] = yield_2y["yield_2y_level"].diff()
     yield_2y = yield_2y[["date", "yield_2y_change"]].dropna()
     dataset = eurostoxx.merge(facteurs, on="date", how="inner", validate="one_to_one")
-    taux_sans_risque = _taux_sans_risque_eur(start_date, session)
-    dataset = dataset.merge(taux_sans_risque, on="date", how="inner", validate="one_to_one")
     dataset = dataset.merge(eurusd, on="date", how="inner", validate="one_to_one")
     dataset = dataset.merge(yield_10y, on="date", how="inner", validate="one_to_one")
     dataset = dataset.merge(yield_2y, on="date", how="inner", validate="one_to_one")
-    dataset[TARGET_COLUMN] = dataset["eurostoxx_return"] - dataset["risk_free_eur"]
+    dataset[TARGET_COLUMN] = dataset["eurostoxx_return"] - dataset["risk_free"]
     dataset = dataset[["date", TARGET_COLUMN, *FACTOR_COLUMNS]]
     return dataset.dropna().sort_values("date").set_index("date")
 
