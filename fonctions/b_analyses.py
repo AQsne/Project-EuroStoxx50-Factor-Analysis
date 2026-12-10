@@ -90,19 +90,19 @@ def regression_hac(echantillon, lags=3):
 
 
 def diagnostic_residus(model, echantillon, lags=(3, 6)):
-    """Retourne les tests Ljung–Box et White appliqués aux résidus OLS."""
+    """Retourne les tests Ljung–Box et White LM appliqués aux résidus OLS."""
     ols = regression_hac(echantillon)
     residus = ols.resid
     ljung_box = acorr_ljungbox(residus, lags=list(lags), return_df=True)
-    white = het_white(
+    white_lm_stat, white_lm_pvalue, *_ = het_white(
         residus,
         sm.add_constant(echantillon["X_train"]),
     )
     return {
         "residus": residus,
         "ljung_box": ljung_box,
-        "white_lm_stat": white[0],
-        "white_pvalue": white[1],
+        "white_lm_stat": white_lm_stat,
+        "white_pvalue": white_lm_pvalue,
     }
 
 

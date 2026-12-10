@@ -104,12 +104,11 @@ Les p-values sont très supérieures à 5 %. On **ne détecte donc pas de dépen
 
 Le test de White pose l’hypothèse nulle suivante : **la variance des résidus est constante**. Une p-value inférieure à 5 % conduirait à rejeter l’homoscédasticité en faveur d’une hétéroscédasticité.
 
-| Version du test | Statistique | p-value | Décision statistique | Lecture des résidus |
+| Test | Statistique | p-value | Décision statistique | Lecture des résidus |
 | --- | ---: | ---: | --- | --- |
 | White LM | 47,3804 | 0,7258 | H0 non rejetée | Aucune hétéroscédasticité détectée |
-| White F | 0,8299 | 0,7798 | H0 non rejetée | Variance résiduelle compatible avec l’homoscédasticité |
 
-Les deux versions du test aboutissent à la même conclusion : **aucune hétéroscédasticité n’est détectée au seuil de 5 %**. Là encore, il s’agit d’un non-rejet de l’hypothèse de variance constante, et non d’une démonstration qu’elle est parfaitement vérifiée.
+La p-value de **0,7258** conduit à ne pas rejeter l’hypothèse de variance constante au seuil de 5 %.
 
 ### Conclusion et précautions
 
